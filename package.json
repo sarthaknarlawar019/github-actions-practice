@@ -15,4 +15,10 @@
   "keywords": [],
   "author": "",
   "license": "ISC"
+
+  "scripts": {
+    "start": "node app.js",
+    "lint": "eslint .",
+    "format:check": "prettier --check ."
+  }
 }
