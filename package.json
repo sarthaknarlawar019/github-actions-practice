@@ -1,0 +1,12 @@
+{
+  "name": "cicd-learning",
+  "version": "1.0.0",
+  "description": "Learning CI/CD with GitHub Actions",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
