@@ -4,7 +4,13 @@
   "description": "Learning CI/CD with GitHub Actions",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "lint": "eslint .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
   },
   "keywords": [],
   "author": "",
