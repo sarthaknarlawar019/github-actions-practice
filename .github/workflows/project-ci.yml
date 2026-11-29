@@ -20,7 +20,7 @@ jobs:
           node-version: 22
 
       - name: Install Dependencies
-        run: npm ci
+        run: npm install
 
       - name: Linter Check
         run: npx eslint frontend/
@@ -29,18 +29,15 @@ jobs:
         run: node --check frontend/script.js
 
       - name: Setup Docker Buildx
-        if: github.event_name == 'push'
         uses: docker/setup-buildx-action@v4
 
       - name: Docker Hub Login
-        if: github.event_name == 'push'
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and Push Frontend
-        if: github.event_name == 'push'
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
@@ -61,9 +58,9 @@ jobs:
           node-version: 22
 
       - name: Install Root Dependencies
-        run: npm ci    
+        run: npm install
 
-      - name: Install Dependencies
+      - name: Install Backend Dependencies
         run: npm ci --prefix backend
 
       - name: Linter Check
@@ -73,18 +70,15 @@ jobs:
         run: node --check backend/server.js
 
       - name: Setup Docker Buildx
-        if: github.event_name == 'push'
         uses: docker/setup-buildx-action@v4
 
       - name: Docker Hub Login
-        if: github.event_name == 'push'
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and Push Backend
-        if: github.event_name == 'push'
         uses: docker/build-push-action@v6
         with:
           context: ./backend
