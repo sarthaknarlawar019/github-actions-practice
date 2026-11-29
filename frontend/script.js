@@ -25,7 +25,7 @@ async function loadTasks() {
     });
 }
 
-async function addTask() {
+window.addTask = async function () {
     const input = document.getElementById("taskInput");
     const title = input.value.trim();
 
@@ -39,6 +39,6 @@ async function addTask() {
 
     input.value = "";
     loadTasks();
-}
+};
 
 loadTasks();

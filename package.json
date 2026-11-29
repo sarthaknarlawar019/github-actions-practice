@@ -1,4 +1,3 @@
-
 {
   "name": "cicd-learning",
   "version": "1.0.0",
@@ -10,10 +9,10 @@
     "format:check": "prettier --write ."
   },
   "devDependencies": {
-    "eslint": "^9.0.0",
-    "prettier": "^3.0.0",
-    "@eslint/js": "^9.0.0",
-    "globals": "^15.0.0"
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
+    "prettier": "^3.0.0"
   },
   "keywords": [],
   "author": "",
