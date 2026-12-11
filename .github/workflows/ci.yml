@@ -1,4 +1,3 @@
-
 name: CI
 
 on:
@@ -76,8 +75,12 @@ jobs:
           context: ./backend
           push: false
 
-
   deploy:
+    name: Deploy
     needs: [frontend-ci, backend-ci]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/cd.yml
-    secrets: inherit
+    with:
+      dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
